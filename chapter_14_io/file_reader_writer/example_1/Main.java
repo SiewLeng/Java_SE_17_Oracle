@@ -1,4 +1,4 @@
-package file_reader_writer;
+package file_reader_writer.example_1;
 
 import java.io.File;
 import java.io.FileReader;
@@ -15,8 +15,8 @@ public class Main {
     }
 
      public static void runCorrect(int offset, int len, int bufferLength) {
-        try(FileReader fr = new FileReader(new File("./file_reader_writer/source.txt"));
-            FileWriter fw = new FileWriter(new File("./file_reader_writer/target.txt"));) {
+        try(FileReader fr = new FileReader(new File("./file_reader_writer/example_1/source.txt"));
+            FileWriter fw = new FileWriter(new File("./file_reader_writer/example_1/target.txt"));) {
             char[] buf = new char[bufferLength];
             for (int i = 0; i < buf.length; i++) {
                 buf[i] = '*';
