@@ -14,15 +14,13 @@ public class Main {
         System.out.println(s);
     }
 
-    public static void run() {
+     public static void runCorrect(int offset, int len, int bufferLength) {
         try(FileReader fr = new FileReader(new File("./file_reader_writer/source.txt"));
             FileWriter fw = new FileWriter(new File("./file_reader_writer/target.txt"));) {
-            char[] buf = new char[16];
+            char[] buf = new char[bufferLength];
             for (int i = 0; i < buf.length; i++) {
                 buf[i] = '*';
             }
-            int len = 14;
-            int offset = 1;
             int lengthRead;
             while ((lengthRead = fr.read(buf, offset, len)) > 0) {
                 // len - Maximum number Of characters to read
@@ -30,14 +28,35 @@ public class Main {
                 // store the char into buf starting from offset index to (lengthRead - offset - 1) index
                 System.out.println("lengthRead: " + lengthRead);
                 printCharArray(buf);
-                fw.write(buf, 0, buf.length);
+                fw.write(buf, 0, lengthRead);
+            }
+        } catch (IOException e) {
+        }
+    }
+
+    public static void runIncorrect(int offset, int len, int bufferLength) {
+        try(FileReader fr = new FileReader(new File("./file_reader_writer/source.txt"));
+            FileWriter fw = new FileWriter(new File("./file_reader_writer/target.txt"));) {
+            char[] buf = new char[bufferLength];
+            for (int i = 0; i < buf.length; i++) {
+                buf[i] = '*';
+            }
+            int lengthRead;
+            while ((lengthRead = fr.read(buf, offset, len)) > 0) {
+                // len - Maximum number Of characters to read
+                // lengthRead - number of characters read which is <= len
+                // store the char into buf starting from offset index to (lengthRead - offset - 1) index
+                System.out.println("lengthRead: " + lengthRead);
+                printCharArray(buf);
+                fw.write(buf, 0, bufferLength);
             }
         } catch (IOException e) {
         }
     }
 
     public static void main(String[] args) {
-        run();
+        // runIncorrect(1, 14, 16);
+        runCorrect(0, 16, 16);
     }
     
 }
