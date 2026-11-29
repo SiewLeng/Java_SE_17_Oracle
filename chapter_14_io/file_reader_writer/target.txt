@@ -1,2 +1,1 @@
-This is for test only.
-Second line only.
+*12345678ABCDEF**GHabc678ABCDEF*
