@@ -49,7 +49,8 @@ class Chimpanzee {
     public void setType(char type) {
         this.type = type;
     }
-
+    
+    @Override 
     public String toString() {
         String result = String.format(
             "[name=%s, age=%d, type=%s]", this.name, this.age, this.type);
@@ -77,7 +78,7 @@ public class BabyChimpanzee extends Chimpanzee implements Serializable {
 
      public String toString() {
         String result = String.format(
-            "[name=%s, age=%d, type=%s, mother=%s]", this.getName(), this.getAge(), this.getType(), this.mother);
+            "[name=%s, age=%d, type=%s, mother=%s]", getName(), getAge(), getType(), this.mother);
         return result;
     }
 

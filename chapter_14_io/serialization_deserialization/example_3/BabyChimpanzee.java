@@ -22,10 +22,11 @@ public class BabyChimpanzee extends Chimpanzee {
     public void setMother(String mother) {
         this.mother = mother;
     }
-
-     public String toString() {
+    
+    @Override 
+    public String toString() {
         String result = String.format(
-            "[name=%s, age=%d, type=%s, mother=%s]", this.getName(), this.getAge(), this.getType(), this.mother);
+            "[name=%s, age=%d, type=%s, mother=%s]", getName(), getAge(), getType(), this.mother);
         return result;
     }
 
