@@ -15,13 +15,13 @@ public class Main {
         
         // option D
         File f2 = new File("chapter_14_io", "/q_15/snow.dat");
-        // child is always relative to parent
+        // child is always relative to parent, child path with or without slash is okay.
         System.out.println("f2: " + f2.getAbsolutePath());
         
         // option E
         String parentPath = workingDirectoryPath + "/q_15";
         File f3 = new File(new File(parentPath), "snow.dat");
-        // child is always relative to parent
+        // child is always relative to parent, child path with or without slash is okay.
         System.out.println("f3: " + f3.getAbsolutePath());
 
         // option F
