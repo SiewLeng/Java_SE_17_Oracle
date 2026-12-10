@@ -18,15 +18,28 @@ public class Test {
             ps.executeUpdate();
         } 
 
+        conn.setAutoCommit(false); 
+        // the above statement has been committed. 
+        // so rollback has no effect. 
+
+        sql = "INSERT INTO games VALUES(4, 'taichi')";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql,
+            ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY)) {
+            ps.executeUpdate();
+        } 
+
         conn.rollback(); // cannot rollback statements that already committed
     }
 
     public static void read(Connection conn) throws SQLException  {
-        String sql = "SELECT count(*) FROM games";
+        String sql = "SELECT * FROM games";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ResultSet rs  = ps.executeQuery();
-            if (rs.next()) System.out.println(rs.getInt(1));
+            while (rs.next()) {
+                System.out.println(String.format("id:%d, name:%s", rs.getInt(1), rs.getString(2)));
+            }
         } 
     }
     
