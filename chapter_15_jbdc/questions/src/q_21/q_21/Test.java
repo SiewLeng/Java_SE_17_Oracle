@@ -19,7 +19,7 @@ public class Test {
         }
     }
 
-    public static void update(Connection conn) throws SQLException {
+    public static void update_1(Connection conn) throws SQLException {
         conn.setAutoCommit(false);
 
         String sql = "INSERT INTO exhibits VALUES(3, 'Test', 2.0)";
@@ -30,11 +30,22 @@ public class Test {
         conn.setAutoCommit(true);
     }
 
+     public static void update_2(Connection conn) throws SQLException {
+        conn.setAutoCommit(false);
+
+        String sql = "INSERT INTO exhibits VALUES(3, 'Test', 2.0)";
+        try(PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.executeUpdate();
+        }
+
+        // conn.setAutoCommit(true);;
+    }
+
     public static void main(String[] args) throws SQLException {
         String url = "jdbc:hsqldb:file:data/q_21/q_21";
         try (Connection conn = DriverManager.getConnection(url)) {
             read(conn);
-            update(conn);
+            update_2(conn);
             System.out.println("----------------------");
             read(conn);
         }

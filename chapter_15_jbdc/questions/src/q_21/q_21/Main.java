@@ -17,7 +17,7 @@ public class Main {
             dropExisting(conn);
             createTables(conn);
 
-            printCount(conn, "SELECT count(*) FROM names");
+            printCount(conn, "SELECT count(*) FROM exhibits");
         }
     }
 
