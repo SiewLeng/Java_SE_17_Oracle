@@ -5,7 +5,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Product{
-    public int id;
     public String name;
     public double price;
 
@@ -32,7 +31,11 @@ public class Product{
             return 0;
         };
         products.sort(c);
-        System.out.println(products);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("{name:%s, price:%f}", this.name, this.price);
     }
 
     public static void main(String[] args) {
@@ -42,13 +45,10 @@ public class Product{
         Product p4 = new Product("cheese", 5.90);
         List<Product> products1 = new ArrayList<>(List.of(p1, p2, p3, p4));
         sortingProduct_1(products1);
+        System.out.println(products1);
         List<Product> products2 = new ArrayList<>(List.of(p1, p2, p3, p4));
         sortingProduct_2(products2);
-    }
-
-    @Override
-    public String toString() {
-        return String.format("{name:%s, price:%f}", this.name, this.price);
+        System.out.println(products2);
     }
 }
 
