@@ -20,7 +20,8 @@ public class Test {
 
         conn.setAutoCommit(false); 
         // the above statement has been committed. 
-        // so rollback has no effect. 
+        // so rollback has no effect on the above statement
+        // the below statement will not be automatically committed
 
         sql = "INSERT INTO games VALUES(4, 'taichi')";
 
