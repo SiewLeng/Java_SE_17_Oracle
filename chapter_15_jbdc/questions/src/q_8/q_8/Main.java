@@ -23,10 +23,7 @@ public class Main {
     }
 
     private static void dropExisting(Connection conn) throws SQLException {
-        run(conn, "DROP PROCEDURE read_e_names IF EXISTS");
-        run(conn, "DROP PROCEDURE read_names_by_letter IF EXISTS");
-        run(conn, "DROP PROCEDURE magic_number IF EXISTS");
-        run(conn, "DROP PROCEDURE double_number IF EXISTS");
+        run(conn, "DROP PROCEDURE learn IF EXISTS");
         run(conn, "DROP TABLE names IF EXISTS");
         run(conn, "DROP TABLE exhibits IF EXISTS");
     }
@@ -43,11 +40,6 @@ public class Main {
                    id INTEGER PRIMARY KEY,
                    species_id integer REFERENCES exhibits (id),
                    name VARCHAR(255))""");
-        
-        run(conn, """
-                CREATE TABLE habitats (
-                   id INTEGER PRIMARY KEY,
-                   environment VARCHAR(255))""");
  
         run(conn, "INSERT INTO exhibits VALUES (1, 'African Elephant', 7.5)");
         run(conn, "INSERT INTO exhibits VALUES (2, 'Zebra', 1.2)");
